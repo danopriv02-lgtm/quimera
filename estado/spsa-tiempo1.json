@@ -1,0 +1,119 @@
+{
+ "pairs_done": 1240,
+ "w": 703,
+ "l": 635,
+ "d": 1142,
+ "batches": 124,
+ "pairs_total": 8000,
+ "tc": "5+0.05",
+ "params": [
+  {
+   "name": "TmMtg",
+   "start": 22.0,
+   "value": 21.9,
+   "min": 10.0,
+   "max": 50.0,
+   "c_end": 2.0,
+   "r_end": 0.002
+  },
+  {
+   "name": "TmIncPct",
+   "start": 75.0,
+   "value": 76.9,
+   "min": 30.0,
+   "max": 100.0,
+   "c_end": 5.0,
+   "r_end": 0.002
+  },
+  {
+   "name": "TmHardMul",
+   "start": 300.0,
+   "value": 306.7,
+   "min": 150.0,
+   "max": 600.0,
+   "c_end": 25.0,
+   "r_end": 0.002
+  },
+  {
+   "name": "TmHardPct",
+   "start": 70.0,
+   "value": 70.0,
+   "min": 40.0,
+   "max": 85.0,
+   "c_end": 4.0,
+   "r_end": 0.002
+  },
+  {
+   "name": "TmStabMax",
+   "start": 140.0,
+   "value": 136.6,
+   "min": 100.0,
+   "max": 250.0,
+   "c_end": 8.0,
+   "r_end": 0.002
+  },
+  {
+   "name": "TmStabStep",
+   "start": 9.0,
+   "value": 8.9,
+   "min": 2.0,
+   "max": 20.0,
+   "c_end": 1.0,
+   "r_end": 0.002
+  },
+  {
+   "name": "TmStabMin",
+   "start": 75.0,
+   "value": 74.2,
+   "min": 40.0,
+   "max": 100.0,
+   "c_end": 4.0,
+   "r_end": 0.002
+  },
+  {
+   "name": "TmNodeBase",
+   "start": 150.0,
+   "value": 142.8,
+   "min": 100.0,
+   "max": 250.0,
+   "c_end": 8.0,
+   "r_end": 0.002
+  },
+  {
+   "name": "TmNodeMul",
+   "start": 135.0,
+   "value": 133.5,
+   "min": 60.0,
+   "max": 250.0,
+   "c_end": 8.0,
+   "r_end": 0.002
+  },
+  {
+   "name": "TmScoreMul",
+   "start": 10.0,
+   "value": 10.3,
+   "min": 0.0,
+   "max": 40.0,
+   "c_end": 2.0,
+   "r_end": 0.002
+  },
+  {
+   "name": "TmScoreMax",
+   "start": 150.0,
+   "value": 148.3,
+   "min": 100.0,
+   "max": 250.0,
+   "c_end": 8.0,
+   "r_end": 0.002
+  },
+  {
+   "name": "TmMinDepth",
+   "start": 6.0,
+   "value": 5.5,
+   "min": 3.0,
+   "max": 12.0,
+   "c_end": 1.0,
+   "r_end": 0.002
+  }
+ ]
+}

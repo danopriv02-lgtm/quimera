@@ -1,0 +1,1 @@
+2026-12-18 06:54 UTC | 10 trabajadores | pares 690 -> 1240 | tablas 48% | TmMtg=21.9 TmIncPct=76.9 TmHardMul=306.7 TmHardPct=70.0 TmStabMax=136.6 TmStabStep=8.9 TmStabMin=74.2 TmNodeBase=142.8 TmNodeMul=133.5 TmScoreMul=10.3 TmScoreMax=148.3 TmMinDepth=5.5  (ronda de prueba de 6 min; estado reconstruido del registro porque el guardado fallo)
