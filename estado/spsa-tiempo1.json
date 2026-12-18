@@ -1,16 +1,16 @@
 {
- "pairs_done": 1240,
- "w": 703,
- "l": 635,
- "d": 1142,
- "batches": 124,
+ "pairs_done": 2750,
+ "w": 1466,
+ "l": 1420,
+ "d": 2614,
+ "batches": 275,
  "pairs_total": 8000,
  "tc": "5+0.05",
  "params": [
   {
    "name": "TmMtg",
    "start": 22.0,
-   "value": 21.9,
+   "value": 21.911472678266477,
    "min": 10.0,
    "max": 50.0,
    "c_end": 2.0,
@@ -19,7 +19,7 @@
   {
    "name": "TmIncPct",
    "start": 75.0,
-   "value": 76.9,
+   "value": 75.7260467661813,
    "min": 30.0,
    "max": 100.0,
    "c_end": 5.0,
@@ -28,7 +28,7 @@
   {
    "name": "TmHardMul",
    "start": 300.0,
-   "value": 306.7,
+   "value": 312.2718417008909,
    "min": 150.0,
    "max": 600.0,
    "c_end": 25.0,
@@ -37,7 +37,7 @@
   {
    "name": "TmHardPct",
    "start": 70.0,
-   "value": 70.0,
+   "value": 69.25132087485753,
    "min": 40.0,
    "max": 85.0,
    "c_end": 4.0,
@@ -46,7 +46,7 @@
   {
    "name": "TmStabMax",
    "start": 140.0,
-   "value": 136.6,
+   "value": 137.59142888438433,
    "min": 100.0,
    "max": 250.0,
    "c_end": 8.0,
@@ -55,7 +55,7 @@
   {
    "name": "TmStabStep",
    "start": 9.0,
-   "value": 8.9,
+   "value": 8.934999388592397,
    "min": 2.0,
    "max": 20.0,
    "c_end": 1.0,
@@ -64,7 +64,7 @@
   {
    "name": "TmStabMin",
    "start": 75.0,
-   "value": 74.2,
+   "value": 73.07871438316342,
    "min": 40.0,
    "max": 100.0,
    "c_end": 4.0,
@@ -73,7 +73,7 @@
   {
    "name": "TmNodeBase",
    "start": 150.0,
-   "value": 142.8,
+   "value": 139.26758888793415,
    "min": 100.0,
    "max": 250.0,
    "c_end": 8.0,
@@ -82,7 +82,7 @@
   {
    "name": "TmNodeMul",
    "start": 135.0,
-   "value": 133.5,
+   "value": 130.9173847053096,
    "min": 60.0,
    "max": 250.0,
    "c_end": 8.0,
@@ -91,7 +91,7 @@
   {
    "name": "TmScoreMul",
    "start": 10.0,
-   "value": 10.3,
+   "value": 10.386918711941089,
    "min": 0.0,
    "max": 40.0,
    "c_end": 2.0,
@@ -100,7 +100,7 @@
   {
    "name": "TmScoreMax",
    "start": 150.0,
-   "value": 148.3,
+   "value": 147.30300223899553,
    "min": 100.0,
    "max": 250.0,
    "c_end": 8.0,
@@ -109,7 +109,7 @@
   {
    "name": "TmMinDepth",
    "start": 6.0,
-   "value": 5.5,
+   "value": 5.834740058949929,
    "min": 3.0,
    "max": 12.0,
    "c_end": 1.0,
