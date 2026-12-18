@@ -1,0 +1,55 @@
+# Prueba SPRT de Quimera en rondas paralelas: "nuevo" contra "base" (ambos vienen en quimera_sprt.zip).
+# Cada ronda: 5 maquinas juegan un tramo de partidas; "juntar" suma el pentanomial, calcula el LLR y,
+# si todavia no hay veredicto, lanza la ronda siguiente.
+name: sprt
+on:
+  workflow_dispatch:
+    inputs:
+      nombre:
+        description: nombre de la prueba
+        required: true
+      elo0:
+        description: limite inferior (nElo)
+        default: "0"
+      elo1:
+        description: limite superior (nElo)
+        default: "10"
+      pares:
+        description: pares de partidas por maquina y ronda
+        default: "170"
+      tc:
+        description: control de tiempo
+        default: "8+0.08"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: sprt
+jobs:
+  jugar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        w: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -oq quimera_sprt.zip && bash q/ci/sprt_trabajador.sh ${{ matrix.w }} ${{ inputs.pares }} ${{ inputs.tc }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.w }}
+          path: salida/parte-${{ matrix.w }}.txt
+          if-no-files-found: ignore
+  juntar:
+    needs: jugar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: partes
+      - run: unzip -oq quimera_sprt.zip && bash q/ci/sprt_juntar.sh "${{ inputs.nombre }}" ${{ inputs.elo0 }} ${{ inputs.elo1 }} ${{ inputs.pares }} ${{ inputs.tc }}
+        env:
+          GH_TOKEN: ${{ github.token }}
