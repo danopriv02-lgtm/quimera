@@ -1,0 +1,43 @@
+# Afinado SPSA del reloj de Quimera en rondas paralelas (repositorio publico: runners gratis de 4 CPU).
+# Cada ronda: 10 maquinas juegan ~55 minutos partiendo del mismo estado; "juntar" suma sus cambios,
+# guarda el estado en estado/ y lanza la ronda siguiente hasta llegar a 8,000 pares.
+name: spsa
+on:
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: minutos de juego por ronda
+        default: "55"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: spsa
+jobs:
+  afinar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        w: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -oq quimera_spsa.zip && bash q/ci/trabajador.sh ${{ matrix.w }} 10 ${{ inputs.minutos || '55' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: estado-${{ matrix.w }}
+          path: q/logs/spsa-tiempo1.json
+          if-no-files-found: ignore
+  juntar:
+    needs: afinar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: partes
+      - run: unzip -oq quimera_spsa.zip && bash q/ci/juntar.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
